@@ -16,9 +16,14 @@ O objetivo é deslizar as peças numeradas pelo tabuleiro para combiná-las até
 | W, A, S, D | Mover as peças (cima, esquerda, baixo, direita) |
 | I, J, K, L | Mover as peças (cima, esquerda, baixo, direita) |
 | B | Desfazer a última jogada |
+| R | Reiniciar a partida |
 | Esc | Sair do jogo |
 
 O contador **Movimentos**, acima do tabuleiro, mostra quantas jogadas válidas foram feitas na partida atual. Jogadas que não alteram o tabuleiro não são contadas, e desfazer uma jogada diminui o contador.
+
+O botão abaixo do tabuleiro alterna entre o modo claro e o escuro.
+
+Ao abrir o jogo, escolha o tamanho do tabuleiro, de 3x3 a 6x6 (o padrão é 4x4). Em 3x3 não é possível formar a peça 2048.
 
 ## Requisitos
 

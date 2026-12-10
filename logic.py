@@ -20,8 +20,6 @@ a esquerda e depois desfeita.
 
 import random
 
-import constants as c
-
 
 def new_game(n):
     """Cria um tabuleiro n x n zerado e sorteia duas peças iniciais (valor 2)."""
@@ -124,22 +122,22 @@ def cover_up(mat):
     """Empurra todas as peças de cada linha para a esquerda, sem fundi-las.
 
     Para cada linha, copia as peças diferentes de zero para o início de uma
-    linha nova, mantendo a ordem. Usa ``c.GRID_LEN`` como tamanho do
-    tabuleiro.
+    linha nova, mantendo a ordem. O tamanho vem da própria matriz.
 
     Retorna ``(nova_matriz, done)``, em que ``done`` é True se alguma peça
     mudou de posição.
     """
+    size = len(mat)
     new = []
-    for j in range(c.GRID_LEN):
+    for j in range(size):
         partial_new = []
-        for i in range(c.GRID_LEN):
+        for i in range(size):
             partial_new.append(0)
         new.append(partial_new)
     done = False
-    for i in range(c.GRID_LEN):
+    for i in range(size):
         count = 0
-        for j in range(c.GRID_LEN):
+        for j in range(size):
             if mat[i][j] != 0:
                 new[i][count] = mat[i][j]
                 if j != count:
@@ -161,8 +159,8 @@ def merge(mat, done):
     Retorna ``(matriz, done)``, com ``done`` True se houve alguma fusão ou se
     já era True.
     """
-    for i in range(c.GRID_LEN):
-        for j in range(c.GRID_LEN-1):
+    for i in range(len(mat)):
+        for j in range(len(mat)-1):
             if mat[i][j] == mat[i][j+1] and mat[i][j] != 0:
                 mat[i][j] *= 2
                 mat[i][j+1] = 0
